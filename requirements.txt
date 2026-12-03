@@ -1,0 +1,28 @@
+# ---- Core (all of these install with plain pip on Windows, macOS and Linux) ----
+pandas>=2.0
+numpy>=1.24
+scikit-learn>=1.3
+scipy>=1.10
+joblib>=1.3
+pyarrow>=12.0
+
+# NLP
+nltk>=3.8
+beautifulsoup4>=4.12
+
+# Website (python app/app.py) and the original Streamlit app (streamlit run app/streamlit_app.py)
+flask>=3.0
+streamlit>=1.30
+
+# Reading uploads: PDF, Word, images
+pypdf>=4.0
+pypdfium2>=4.0
+python-docx>=1.1
+Pillow>=10.0
+
+# Charts + notebook
+matplotlib>=3.7
+seaborn>=0.12
+jupyter>=1.0
+
+# Photo / scanned-resume reading is in requirements-ocr.txt (installed separately so it can never block the main install)
