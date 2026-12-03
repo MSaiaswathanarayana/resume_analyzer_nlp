@@ -1,0 +1,7 @@
+{
+  "name": "resumelens-ui-tests",
+  "private": true,
+  "description": "Browser-level tests for the ResumeLens front-end (run with the server running)",
+  "scripts": { "test": "node ui_test.js" },
+  "dependencies": { "jsdom": "^24.0.0" }
+}
