@@ -1,0 +1,55 @@
+{
+  "accuracy": 0.7122736418511066,
+  "macro_f1": 0.6780025174379202,
+  "weighted_f1": 0.7005590281120644,
+  "top_k": {
+    "1": 0.7122736418511066,
+    "2": 0.8531187122736419,
+    "3": 0.9094567404426559,
+    "4": 0.9416498993963782,
+    "5": 0.9537223340040242,
+    "6": 0.96579476861167,
+    "7": 0.971830985915493,
+    "8": 0.9798792756539235
+  },
+  "per_class_f1": {
+    "ACCOUNTANT": 0.7143,
+    "ADVOCATE": 0.6383,
+    "AGRICULTURE": 0.6957,
+    "APPAREL": 0.4516,
+    "ARTS": 0.5143,
+    "AUTOMOBILE": 0.4444,
+    "AVIATION": 0.8444,
+    "BANKING": 0.8182,
+    "BPO": 0.3333,
+    "BUSINESS-DEVELOPMENT": 0.7458,
+    "CHEF": 0.8,
+    "CONSTRUCTION": 0.7826,
+    "CONSULTANT": 0.375,
+    "DESIGNER": 0.9091,
+    "DIGITAL-MEDIA": 0.6667,
+    "ENGINEERING": 0.7451,
+    "FINANCE": 0.7619,
+    "FITNESS": 0.8085,
+    "HEALTHCARE": 0.6383,
+    "HR": 0.8571,
+    "INFORMATION-TECHNOLOGY": 0.8571,
+    "PUBLIC-RELATIONS": 0.7083,
+    "SALES": 0.4681,
+    "TEACHER": 0.6939
+  },
+  "worst_classes": {
+    "BPO": 0.3333,
+    "CONSULTANT": 0.375,
+    "AUTOMOBILE": 0.4444,
+    "APPAREL": 0.4516,
+    "SALES": 0.4681
+  },
+  "best_classes": {
+    "DESIGNER": 0.9091,
+    "HR": 0.8571,
+    "INFORMATION-TECHNOLOGY": 0.8571,
+    "AVIATION": 0.8444,
+    "BANKING": 0.8182
+  }
+}

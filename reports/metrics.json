@@ -1,0 +1,13 @@
+{
+  "best_params": {
+    "clf__C": "3.0",
+    "tfidf__max_df": "0.85",
+    "tfidf__max_features": "30000",
+    "tfidf__min_df": "3",
+    "tfidf__ngram_range": "(1, 2)"
+  },
+  "best_cv_f1_macro": 0.6262102083045735,
+  "n_train": 1984,
+  "n_test": 497,
+  "n_classes": 24
+}

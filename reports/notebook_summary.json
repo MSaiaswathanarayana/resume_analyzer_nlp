@@ -1,0 +1,29 @@
+{
+  "corpus": {
+    "resumes": 2481,
+    "categories": 24,
+    "vocab_after_cleaning": 32686
+  },
+  "classifier": {
+    "model": "TF-IDF (1-2gram, 30k) + LinearSVC",
+    "test_accuracy": 0.7123,
+    "test_macro_f1": 0.678,
+    "top3_accuracy": 0.9095,
+    "accuracy_95ci": [
+      0.67,
+      0.749
+    ]
+  },
+  "retrieval": {
+    "P@10": 0.7,
+    "nDCG@10": 0.743,
+    "MAP": 0.614
+  },
+  "clustering_k24": {
+    "purity": 0.493
+  },
+  "quality_score": {
+    "corpus_mean": 75.9,
+    "corpus_std": 10.9
+  }
+}
