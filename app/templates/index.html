@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ResumeLens — see your resume the way recruiters' software does</title>
+<meta name="description" content="Upload your resume and get an honest score, the skills we found, and the fixes that matter most.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ff6b4a'/%3E%3Ccircle cx='15' cy='15' r='6' fill='none' stroke='white' stroke-width='3'/%3E%3Cpath d='M20 20l6 6' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="bar"><div class="wrap">
+  <a class="logo" href="#analyze">
+    <svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#ff6b4a"/><circle cx="15" cy="15" r="6" fill="none" stroke="#fff" stroke-width="3"/><path d="M20 20l6 6" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+    ResumeLens
+  </a>
+  <nav aria-label="Main">
+    <a href="#analyze" data-view="analyze"><span class="lg">Upload resume</span><span class="sm">Upload</span></a>
+    <a href="#build" data-view="build"><span class="lg">Build step by step</span><span class="sm">Build</span></a>
+    <a href="#improve" data-view="improve"><span class="lg">Improve my resume</span><span class="sm">Improve</span></a>
+    <a href="#compare" data-view="compare"><span class="lg">Compare candidates</span><span class="sm">Compare</span></a>
+    <a href="#model" data-view="model"><span class="lg">The model</span><span class="sm">Model</span></a>
+  </nav>
+  <div class="dot" id="status"><i></i><span>Model ready</span></div>
+</div></header>
+
+<main class="wrap">
+
+<!-- ======================= VIEW: ANALYZE ======================= -->
+<section id="view-analyze" data-view-panel>
+  <div class="hero">
+    <div>
+      <span class="kicker">✨ Free · private · takes about 10 seconds</span>
+      <h1>See your resume the way a <span class="hl">recruiter's software</span> sees it.</h1>
+      <p class="lead">Drop in your resume — a PDF, a Word file, or even a photo. We'll tell you what's working, what to fix first, and how well you fit the job you're after.</p>
+      <p style="margin:0 0 18px"><a class="btn alt sm" href="#build" style="text-decoration:none;display:inline-block">No resume yet? Enter your details step by step →</a></p>
+      <div class="proof">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Your file is never saved</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Trained on 2,400+ real resumes</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Plain-English advice</span>
+      </div>
+    </div>
+    <div class="preview" aria-hidden="true">
+      <div class="pcard doc"><div class="ln h"></div><div class="ln s"></div><div class="ln m"></div><div class="ln"></div><div class="ln m"></div><div class="ln s"></div>
+        <div style="margin-top:14px"><span class="chipmini">Python</span><span class="chipmini c2">SQL</span><span class="chipmini c3">Tableau</span><span class="chipmini">Excel</span></div></div>
+      <div class="pcard score"><b>78</b><small>out of 100</small></div>
+      <div class="pcard tip"><em>Quick win:</em> add numbers to your bullet points — “cut reporting time by 40%” beats “handled reporting”.</div>
+    </div>
+  </div>
+
+  <form id="analyzeForm" novalidate>
+    <div class="work">
+      <!-- step 1 -->
+      <div class="card">
+        <h2><span class="stepno">1</span>Add your resume</h2>
+        <p class="sub">Upload a file, or paste the text.</p>
+        <div data-pane="file">
+          <label class="drop" tabindex="0" for="resumeFile">
+            <input id="resumeFile" type="file" name="resume_file" accept="{{ accept }}">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0-4 4m4-4 4 4"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div>
+            <b>Drag your resume here</b>
+            <span class="s">or <u>click to browse</u> · up to 15 MB</span>
+            <div class="types"><i>PDF</i><i>DOCX</i><i>TXT</i><i>JPG · PNG</i></div>
+          </label>
+          <div class="ocrnote hidden" data-ocrnote><b>📷 Photo upload needs a one-time setup.</b> In the terminal run <code>pip install rapidocr-onnxruntime</code>, restart the app, and it will work. PDF, DOCX, TXT and pasted text already work.</div>
+          <div class="picked" id="picked">
+            <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></div>
+            <div style="min-width:0"><div class="nm" id="pickedName"></div><small id="pickedSize"></small></div>
+            <button type="button" id="pickedClear" aria-label="Remove file">×</button>
+          </div>
+        </div>
+        <div data-pane="text" class="hidden">
+          <textarea name="resume_text" id="resumeText" placeholder="Paste your resume here — contact details, summary, experience, education, skills…" aria-label="Resume text"></textarea>
+        </div>
+        <div class="minirow">
+          <button type="button" class="linkbtn" id="toggleMode">Paste text instead</button>
+          <button type="button" class="linkbtn" id="useSample">Try a sample resume</button>
+        </div>
+      </div>
+
+      <!-- step 2 -->
+      <div class="card">
+        <h2><span class="stepno b">2</span>Got a job in mind? <small style="font-weight:600;color:var(--mute);margin-left:8px">optional</small></h2>
+        <p class="sub">Paste the job posting and we'll check how well you fit it.</p>
+        <label class="switch"><input type="checkbox" id="jdToggle"><span class="tr"></span>Compare my resume with a job posting</label>
+        <div class="jdbox off" id="jdBox">
+          <textarea name="jd_text" id="jdText" style="min-height:190px" placeholder="Paste the job description here…" aria-label="Job description"></textarea>
+          <div class="minirow"><button type="button" class="linkbtn" id="useJd">Use an example job</button><span class="note">Skills & years asked for are picked out automatically.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta">
+      <button class="btn" type="submit" id="goBtn">Analyze my resume →</button>
+      <span class="note">Takes a few seconds. Nothing is stored.</span>
+    </div>
+    <div class="err" id="err" role="alert"></div>
+  </form>
+
+  <div id="loading" class="card loading hidden">
+    <b id="loadMsg">Reading your resume…</b>
+    <div class="pb"><i id="loadBar"></i></div>
+  </div>
+  <div id="results" aria-live="polite"></div>
+</section>
+
+<!-- ======================= VIEW: BUILD (step-by-step details) ======================= -->
+<section id="view-build" data-view-panel class="hidden">
+  <div class="pagehead">
+    <h1>Tell us about yourself, one step at a time</h1>
+    <p>Answer a few simple questions. We'll turn your answers into a resume, score how strong it is, and estimate how suitable you are for the profession and level you're aiming at.</p>
+  </div>
+  <div id="wizard" class="stack"></div>
+  <div id="bResults" class="stack"></div>
+</section>
+
+<!-- ======================= VIEW: IMPROVE ======================= -->
+<section id="view-improve" data-view-panel class="hidden">
+  <div class="pagehead">
+    <h1>Let us tidy up your resume</h1>
+    <p>We rewrite your resume into a clean, recruiter-friendly layout: standard headings, stronger wording, no filler. Every change is listed, and we never invent facts. You can edit the result and download it as a Word file.</p>
+  </div>
+  <div class="stack">
+    <div class="card" id="impInput">
+      <h2><span class="stepno">1</span>Add your resume</h2>
+      <p class="sub">Upload a file or photo, or paste the text. You can fix the text before we rewrite it.</p>
+      <label class="drop" tabindex="0" for="impFile">
+        <input id="impFile" type="file" accept="{{ accept }}">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0-4 4m4-4 4 4"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div>
+        <b>Drag your resume here</b><span class="s">or <u>click to browse</u> · PDF, DOCX, TXT, JPG, PNG</span>
+      </label>
+      <div class="ocrnote hidden" data-ocrnote><b>📷 Photo upload needs a one-time setup.</b> In the terminal run <code>pip install rapidocr-onnxruntime</code>, restart the app, and it will work. PDF, DOCX, TXT and pasted text already work.</div>
+      <div class="note" id="impReadMsg" style="margin-top:10px"></div>
+      <textarea id="impText" placeholder="…or paste your resume text here" aria-label="Resume text" style="min-height:220px"></textarea>
+      <div class="cta"><button class="btn" type="button" id="impGo">Improve my resume →</button><span class="note">Nothing is stored.</span></div>
+      <div class="err" id="impErr" role="alert"></div>
+    </div>
+    <div id="impResults" class="stack"></div>
+  </div>
+</section>
+
+<!-- ======================= VIEW: COMPARE ======================= -->
+<section id="view-compare" data-view-panel class="hidden">
+  <div class="pagehead">
+    <h1>Compare candidates for one job</h1>
+    <p>Hiring? Add the job description, drop in a stack of resumes (or one CSV with a resume per row) and see who fits best.</p>
+  </div>
+  <form id="screenForm" novalidate class="stack">
+    <div class="work">
+      <div class="card">
+        <h2><span class="stepno b">1</span>The job</h2>
+        <p class="sub">Paste the posting you're hiring for.</p>
+        <textarea name="jd_text" id="scJd" style="min-height:200px;margin-top:0" aria-label="Job description"></textarea>
+        <div class="minirow"><button type="button" class="linkbtn" id="scUseJd">Use an example job</button></div>
+      </div>
+      <div class="card">
+        <h2><span class="stepno g">2</span>The resumes</h2>
+        <p class="sub">Up to 200 at a time.</p>
+        <label class="drop" tabindex="0" for="scFiles">
+          <input id="scFiles" type="file" name="resume_files" multiple accept="{{ accept }}">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div>
+          <b>Select several resumes</b>
+          <span class="s">or one CSV file · PDF, DOCX, TXT, photos</span>
+        </label>
+        <div class="picked" id="scPicked"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></div>
+          <div style="min-width:0"><div class="nm" id="scName"></div></div><button type="button" id="scClear" aria-label="Clear files">×</button></div>
+      </div>
+    </div>
+    <div class="cta"><button class="btn teal" type="submit" id="scBtn">Rank the candidates →</button></div>
+    <div class="err" id="scErr" role="alert"></div>
+  </form>
+  <div id="scResults" class="stack"></div>
+</section>
+
+<!-- ======================= VIEW: MODEL ======================= -->
+<section id="view-model" data-view-panel class="hidden">
+  <div class="pagehead">
+    <h1>Behind the scenes: the model</h1>
+    <p>Here's how well the resume classifier performs on resumes it has never seen, and a button to train it again.</p>
+  </div>
+  <div class="stack" id="modelBody">
+    <div class="card"><span class="note">Loading model details…</span></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap">Built as an NLP project · Scores are guidance, not verdicts. Keyword-based screening can miss strong people who describe their work differently.</footer>
+<div class="toast" id="toast"></div>
+<script>window.SAMPLE_JD = {{ sample_jd|tojson }};</script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+<script src="{{ url_for('static', filename='wizard.js') }}"></script>
+<script src="{{ url_for('static', filename='improve.js') }}"></script>
+</body>
+</html>
